@@ -1,25 +1,42 @@
 {
   "expo": {
-    "name": "stride-app",
+    "name": "Stride",
     "slug": "stride-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.CHANGEME.stride",
+      "infoPlist": {
+        "UIBackgroundModes": ["location"]
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#C8402A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Stride uses GPS to measure your distance, pace and speed while you run, including with the screen locked.",
+          "locationAlwaysAndWhenInUsePermission": "Stride uses GPS to measure your distance, pace and speed while you run, including with the screen locked.",
+          "isIosBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Stride uses the motion sensor to measure how far you bounce up and down with each step, and your cadence."
+        }
+      ]
+    ]
   }
 }
